@@ -6,7 +6,7 @@ import "./HelpingItem.css";
 function HelpingItem({ request }) {
   return (
     <article className="helping-item">
-      <h3>{request.title}</h3>
+      <h2>{request.title}</h2>
       <p className="helping-item-meta">
         For {request.requester.displayName} in {request.area}. Needed by{" "}
         {formatDate(request.neededBy)}. Status: {request.status}.

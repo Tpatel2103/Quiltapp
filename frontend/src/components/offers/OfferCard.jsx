@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import PatchCard from "../shared/PatchCard.jsx";
+import Reputation from "../shared/Reputation.jsx";
 import { formatDate } from "../../utils/format.js";
 import { soonLabel } from "./offerDates.js";
 import "./OfferCard.css";
@@ -52,16 +53,17 @@ function OfferCard({ offer, currentUser, onClaim, onRelease, busy }) {
           {soon}
         </span>
       )}
-      <h3>{offer.title}</h3>
+      <h2>
+        <Link to={`/offers/${offer._id}`} className="offer-card-link">
+          {offer.title}
+        </Link>
+      </h2>
       <p className="offer-card-description">{offer.description}</p>
 
       <div className="offer-card-spots-row">
         <span className="offer-card-spots" aria-hidden="true">
           {Array.from({ length: offer.spots }, (_, i) => (
-            <span
-              key={i}
-              className={i < offer.claims.length ? "is-taken" : ""}
-            />
+            <span key={i} className={i < offer.claims.length ? "is-taken" : ""} />
           ))}
         </span>
         <span className="offer-card-spots-text">
@@ -84,7 +86,10 @@ function OfferCard({ offer, currentUser, onClaim, onRelease, busy }) {
         </div>
         <div>
           <dt>Offered by</dt>
-          <dd>{offer.offerer.displayName}</dd>
+          <dd>
+            {offer.offerer.displayName}
+            <Reputation reputation={offer.offerer.reputation} />
+          </dd>
         </div>
       </dl>
       {hasClaimed && (
@@ -113,6 +118,10 @@ OfferCard.propTypes = {
     offerer: PropTypes.shape({
       _id: PropTypes.string.isRequired,
       displayName: PropTypes.string.isRequired,
+      reputation: PropTypes.shape({
+        stars: PropTypes.number,
+        count: PropTypes.number,
+      }),
     }).isRequired,
   }).isRequired,
   currentUser: PropTypes.shape({ _id: PropTypes.string.isRequired }),

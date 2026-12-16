@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
 import { CATEGORY_PATCH } from "../../constants.js";
 import "./WeekOfferChip.css";
 
@@ -36,7 +37,11 @@ function WeekOfferChip({ offer, currentUser, onClaim, onRelease, busy }) {
   return (
     <article className={`week-offer-chip ${patch}`}>
       <span className="week-offer-chip-category">{offer.category}</span>
-      <h4>{offer.title}</h4>
+      <h3>
+        <Link to={`/offers/${offer._id}`} className="week-offer-chip-link">
+          {offer.title}
+        </Link>
+      </h3>
       <p className="week-offer-chip-meta">
         {offer.availability}
         <br />
@@ -47,9 +52,7 @@ function WeekOfferChip({ offer, currentUser, onClaim, onRelease, busy }) {
           {spotsLeft} of {offer.spots} open
         </span>
         {action}
-        {hasClaimed && (
-          <span className="week-offer-chip-mine">You&rsquo;re in</span>
-        )}
+        {hasClaimed && <span className="week-offer-chip-mine">You&rsquo;re in</span>}
       </div>
     </article>
   );

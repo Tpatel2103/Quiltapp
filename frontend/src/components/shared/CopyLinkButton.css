@@ -1,0 +1,12 @@
+.copy-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.copy-link-status {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}

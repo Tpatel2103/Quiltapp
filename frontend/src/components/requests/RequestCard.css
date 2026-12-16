@@ -1,5 +1,5 @@
 .request-card-description {
-  color: #3e4966;
+  color: var(--text-2);
   flex: 1;
 }
 
@@ -13,7 +13,7 @@
 
 .request-card-meta dt {
   font-weight: 400;
-  color: #5b6680;
+  color: var(--text-soft);
   font-size: 0.82rem;
 }
 
@@ -29,18 +29,18 @@
 }
 
 .urgency-high {
-  background: #fbe1e6;
-  color: #9c2f45;
+  background: var(--urg-high-bg);
+  color: var(--urg-high-text);
 }
 
 .urgency-medium {
-  background: #fdf0d3;
-  color: #7a5308;
+  background: var(--urg-med-bg);
+  color: var(--urg-med-text);
 }
 
 .urgency-low {
-  background: #e3efe4;
-  color: #35603a;
+  background: var(--urg-low-bg);
+  color: var(--urg-low-text);
 }
 
 .request-card-action {
@@ -50,5 +50,17 @@
 
 .request-card-own {
   font-size: 0.9rem;
-  color: #5b6680;
+  color: var(--text-soft);
+}
+
+.request-card-link {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+}
+
+.request-card-link:hover,
+.request-card-link:focus-visible {
+  text-decoration: underline;
 }

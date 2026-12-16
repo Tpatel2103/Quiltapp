@@ -1,5 +1,5 @@
 .my-request-item {
-  background: #fff;
+  background: var(--surface);
   border-left: 8px solid var(--denim);
   border-radius: 4px;
   padding: 1.1rem 1.25rem;
@@ -12,7 +12,7 @@
   flex-wrap: wrap;
 }
 
-.my-request-item h3 {
+.my-request-item h2 {
   font-size: 1.15rem;
   margin-bottom: 0.2rem;
 }
@@ -20,7 +20,7 @@
 .my-request-item-meta,
 .my-request-item-helper {
   margin: 0 0 0.5rem;
-  color: #4a5571;
+  color: var(--text-muted);
 }
 
 .my-request-item-status {

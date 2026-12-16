@@ -6,11 +6,14 @@ import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 import RequestsPage from "./components/requests/RequestsPage.jsx";
 import RequestFormPage from "./components/requests/RequestFormPage.jsx";
+import RequestDetailPage from "./components/requests/RequestDetailPage.jsx";
 import MyRequestsPage from "./components/requests/MyRequestsPage.jsx";
 import OffersPage from "./components/offers/OffersPage.jsx";
 import OfferFormPage from "./components/offers/OfferFormPage.jsx";
+import OfferDetailPage from "./components/offers/OfferDetailPage.jsx";
 import MyOffersPage from "./components/offers/MyOffersPage.jsx";
 import ClaimedOffersPage from "./components/offers/ClaimedOffersPage.jsx";
 import "./App.css";
@@ -26,6 +29,7 @@ function App() {
             <Route path="register" element={<RegisterPage />} />
 
             <Route path="requests" element={<RequestsPage />} />
+            <Route path="requests/:id" element={<RequestDetailPage />} />
             <Route
               path="requests/new"
               element={
@@ -52,6 +56,7 @@ function App() {
             />
 
             <Route path="offers" element={<OffersPage />} />
+            <Route path="offers/:id" element={<OfferDetailPage />} />
             <Route
               path="offers/new"
               element={
@@ -85,6 +90,14 @@ function App() {
               }
             />
 
+            <Route
+              path="profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

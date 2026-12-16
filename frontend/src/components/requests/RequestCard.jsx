@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import PatchCard from "../shared/PatchCard.jsx";
+import Reputation from "../shared/Reputation.jsx";
 import { formatDate } from "../../utils/format.js";
 import "./RequestCard.css";
 
@@ -31,7 +32,11 @@ function RequestCard({ request, currentUser, onHelp, busy }) {
 
   return (
     <PatchCard category={request.category}>
-      <h3>{request.title}</h3>
+      <h2>
+        <Link to={`/requests/${request._id}`} className="request-card-link">
+          {request.title}
+        </Link>
+      </h2>
       <p className="request-card-description">{request.description}</p>
       <dl className="request-card-meta">
         <div>
@@ -52,7 +57,10 @@ function RequestCard({ request, currentUser, onHelp, busy }) {
         </div>
         <div>
           <dt>Posted by</dt>
-          <dd>{request.requester.displayName}</dd>
+          <dd>
+            {request.requester.displayName}
+            <Reputation reputation={request.requester.reputation} />
+          </dd>
         </div>
       </dl>
       <div className="request-card-action">{action}</div>
@@ -72,6 +80,10 @@ RequestCard.propTypes = {
     requester: PropTypes.shape({
       _id: PropTypes.string.isRequired,
       displayName: PropTypes.string.isRequired,
+      reputation: PropTypes.shape({
+        stars: PropTypes.number,
+        count: PropTypes.number,
+      }),
     }).isRequired,
   }).isRequired,
   currentUser: PropTypes.shape({ _id: PropTypes.string.isRequired }),

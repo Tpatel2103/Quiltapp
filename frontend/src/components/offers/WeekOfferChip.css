@@ -1,5 +1,5 @@
 .week-offer-chip {
-  background: #fff;
+  background: var(--surface);
   border-left: 6px solid var(--patch);
   border-radius: 3px;
   padding: 0.6rem 0.7rem;
@@ -8,10 +8,10 @@
 .week-offer-chip-category {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #4a5571;
+  color: var(--text-muted);
 }
 
-.week-offer-chip h4 {
+.week-offer-chip h3 {
   font-size: 0.98rem;
   line-height: 1.25;
   margin: 0.15rem 0 0.3rem;
@@ -19,7 +19,7 @@
 
 .week-offer-chip-meta {
   font-size: 0.85rem;
-  color: #4a5571;
+  color: var(--text-muted);
   margin: 0 0 0.5rem;
 }
 
@@ -35,4 +35,14 @@
 
 .week-offer-chip-mine {
   color: var(--moss);
+}
+
+.week-offer-chip-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.week-offer-chip-link:hover,
+.week-offer-chip-link:focus-visible {
+  text-decoration: underline;
 }

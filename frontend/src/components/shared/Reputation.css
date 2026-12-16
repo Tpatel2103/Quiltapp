@@ -1,0 +1,20 @@
+.reputation {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.reputation-count {
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.reputation-new {
+  font-weight: 400;
+  color: var(--text-soft);
+}

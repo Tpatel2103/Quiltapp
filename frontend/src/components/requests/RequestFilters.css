@@ -3,7 +3,7 @@
   grid-template-columns: 2fr repeat(3, 1fr) auto;
   gap: 0.9rem;
   align-items: end;
-  background: #fff;
+  background: var(--surface);
   border-radius: 6px;
   padding: 1rem 1.1rem;
   margin: 1.25rem 0 1.5rem;

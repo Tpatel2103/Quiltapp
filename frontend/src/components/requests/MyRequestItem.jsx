@@ -15,7 +15,7 @@ function MyRequestItem({ request, onStatusChange, onDelete, onRate }) {
     <article className="my-request-item">
       <div className="my-request-item-head">
         <div>
-          <h3>{request.title}</h3>
+          <h2>{request.title}</h2>
           <p className="my-request-item-meta">
             {request.category}, {request.area}. Needed by{" "}
             {formatDate(request.neededBy)}.
@@ -32,11 +32,7 @@ function MyRequestItem({ request, onStatusChange, onDelete, onRate }) {
             onChange={(e) => onStatusChange(request, e.target.value)}
           >
             {REQUEST_STATUSES.map((s) => (
-              <option
-                key={s}
-                value={s}
-                disabled={s !== "open" && !request.helper}
-              >
+              <option key={s} value={s} disabled={s !== "open" && !request.helper}>
                 {s.charAt(0).toUpperCase() + s.slice(1)}
               </option>
             ))}
@@ -66,10 +62,7 @@ function MyRequestItem({ request, onStatusChange, onDelete, onRate }) {
 
       <div className="my-request-item-actions">
         {request.status !== "completed" && (
-          <Link
-            to={`/requests/${request._id}/edit`}
-            className="btn btn-outline-primary btn-sm"
-          >
+          <Link to={`/requests/${request._id}/edit`} className="btn btn-outline-primary btn-sm">
             Edit
           </Link>
         )}

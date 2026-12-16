@@ -1,6 +1,6 @@
 /* On the offers board, patches are tinted with their fabric color. */
 .patch-card.offer-card {
-  background: color-mix(in srgb, var(--patch) 9%, #fff);
+  background: color-mix(in srgb, var(--patch) 9%, var(--surface));
   border-top: 0;
   border-radius: 2px;
   padding: 1.25rem 1.2rem 1.2rem;
@@ -28,7 +28,7 @@
 }
 
 .offer-card-tag-today {
-  background: var(--rose);
+  background: var(--rose-deep);
   color: #fff;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .offer-card-description {
-  color: #3e4966;
+  color: var(--text-2);
   flex: 1;
 }
 
@@ -60,7 +60,7 @@
   height: 18px;
   border: 2px dashed var(--patch);
   border-radius: 3px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .offer-card-spots span.is-taken {
@@ -87,7 +87,7 @@
 
 .offer-card-meta dt {
   font-weight: 400;
-  color: #5b6680;
+  color: var(--text-soft);
   min-width: 5.5rem;
 }
 
@@ -98,10 +98,22 @@
 
 .offer-card-note {
   font-size: 0.9rem;
-  color: #4a5571;
+  color: var(--text-muted);
 }
 
 .offer-card-action {
   position: relative;
   z-index: 2;
+}
+
+.offer-card-link {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+.offer-card-link:hover,
+.offer-card-link:focus-visible {
+  text-decoration: underline;
 }

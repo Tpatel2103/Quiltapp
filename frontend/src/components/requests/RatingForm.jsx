@@ -28,7 +28,7 @@ function RatingForm({ helperName, onSubmit }) {
 
   return (
     <form className="rating-form" onSubmit={handleSubmit}>
-      <h4>Thank {helperName}</h4>
+      <h3>Thank {helperName}</h3>
       {error && (
         <div className="alert alert-danger py-2" role="alert">
           {error}
@@ -46,11 +46,7 @@ function RatingForm({ helperName, onSubmit }) {
         value={note}
         onChange={(e) => setNote(e.target.value)}
       />
-      <button
-        type="submit"
-        className="btn btn-primary btn-sm mt-2"
-        disabled={saving}
-      >
+      <button type="submit" className="btn btn-primary btn-sm mt-2" disabled={saving}>
         {saving ? "Sending…" : "Send thanks"}
       </button>
     </form>

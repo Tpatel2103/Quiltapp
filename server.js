@@ -11,6 +11,8 @@ import configurePassport from "./auth/passportConfig.js";
 import authRouter from "./routes/auth.js";
 import requestsRouter from "./routes/requests.js";
 import offersRouter from "./routes/offers.js";
+import profileRouter from "./routes/profile.js";
+import activityRouter from "./routes/activity.js";
 
 const { MONGO_URI, SESSION_SECRET } = process.env;
 if (!MONGO_URI || !SESSION_SECRET) {
@@ -58,6 +60,8 @@ app.use(passport.session());
 app.use("/api/auth", authRouter);
 app.use("/api/requests", requestsRouter);
 app.use("/api/offers", offersRouter);
+app.use("/api/profile", profileRouter);
+app.use("/api/activity", activityRouter);
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "That API route does not exist." });
 });

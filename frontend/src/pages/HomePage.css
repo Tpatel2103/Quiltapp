@@ -17,7 +17,7 @@
 .home-hero-copy p {
   font-size: 1.15rem;
   max-width: 46ch;
-  color: #3e4966;
+  color: var(--text-2);
 }
 
 .home-hero-actions {
@@ -77,7 +77,7 @@
 }
 
 .home-guide {
-  background: #fff;
+  background: var(--surface);
   border: 2px dashed var(--thread);
   border-radius: 8px;
   padding: 2rem;
@@ -109,7 +109,7 @@
 
 .home-privacy {
   margin: 1rem 0 0;
-  color: #4a5571;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -127,3 +127,10 @@
     padding: 1.25rem;
   }
 }
+
+/* Readable backgrounds for white text in the hero quilt */
+.home-quilt-patch.patch-rose { background: var(--rose-deep); }
+.home-quilt-patch.patch-moss { background: var(--moss-deep); }
+.home-quilt-patch.patch-clay { background: var(--clay-deep); }
+.home-quilt-patch.patch-sky { background: var(--sky-deep); }
+.home-quilt-patch.patch-stone { background: var(--stone-deep); }

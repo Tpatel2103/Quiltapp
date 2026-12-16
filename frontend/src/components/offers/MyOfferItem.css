@@ -1,5 +1,5 @@
 .my-offer-item {
-  background: #fff;
+  background: var(--surface);
   border-left: 8px solid var(--marigold);
   border-radius: 4px;
   padding: 1.1rem 1.25rem;
@@ -12,13 +12,13 @@
   flex-wrap: wrap;
 }
 
-.my-offer-item h3 {
+.my-offer-item h2 {
   font-size: 1.15rem;
   margin-bottom: 0.2rem;
 }
 
 .my-offer-item-meta {
-  color: #4a5571;
+  color: var(--text-muted);
 }
 
 .my-offer-item-status {
@@ -36,7 +36,7 @@
 }
 
 .my-offer-item-muted {
-  color: #5b6680;
+  color: var(--text-soft);
   font-size: 0.9rem;
   margin: 0;
 }

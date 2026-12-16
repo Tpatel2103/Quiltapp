@@ -2,14 +2,14 @@
   margin: 0;
   padding: 0.6rem 0.9rem;
   border-left: 4px solid var(--rose);
-  background: #fdf0f2;
+  background: var(--tint-rose);
   border-radius: 0 6px 6px 0;
   font-size: 0.95rem;
 }
 
 .emergency-notice a {
   font-weight: 700;
-  color: #9c2f45;
+  color: var(--rose-text);
 }
 
 .emergency-notice-compact {

@@ -4,7 +4,7 @@
 }
 
 .register-page-form {
-  background: #fff;
+  background: var(--surface);
   border-top: 10px solid var(--marigold);
   border-radius: 4px;
   padding: 1.5rem;

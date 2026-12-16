@@ -13,7 +13,7 @@ function MyOfferItem({ offer, onStatusChange, onDelete }) {
     <article className="my-offer-item">
       <div className="my-offer-item-head">
         <div>
-          <h3>{offer.title}</h3>
+          <h2>{offer.title}</h2>
           <p className="my-offer-item-meta">
             {formatDate(offer.date)}, {offer.availability}. {offer.area}.{" "}
             {offer.claims.length} of {offer.spots} spots claimed.
@@ -38,7 +38,7 @@ function MyOfferItem({ offer, onStatusChange, onDelete }) {
         </div>
       </div>
 
-      <h4 className="my-offer-item-subhead">Who claimed a spot</h4>
+      <h3 className="my-offer-item-subhead">Who claimed a spot</h3>
       {offer.claims.length === 0 ? (
         <p className="my-offer-item-muted">Nobody yet.</p>
       ) : (
@@ -57,14 +57,13 @@ function MyOfferItem({ offer, onStatusChange, onDelete }) {
 
       {offer.feedback.length > 0 && (
         <>
-          <h4 className="my-offer-item-subhead">
+          <h3 className="my-offer-item-subhead">
             Feedback, averaging {average} of 5
-          </h4>
+          </h3>
           <ul className="my-offer-item-feedback">
             {offer.feedback.map((item) => (
               <li key={item.userId}>
-                <StarRating value={item.stars} />{" "}
-                <strong>{item.displayName}</strong>
+                <StarRating value={item.stars} /> <strong>{item.displayName}</strong>
                 {item.comment && <p>&ldquo;{item.comment}&rdquo;</p>}
               </li>
             ))}
@@ -74,10 +73,7 @@ function MyOfferItem({ offer, onStatusChange, onDelete }) {
 
       <div className="my-offer-item-actions">
         {offer.status !== "completed" && (
-          <Link
-            to={`/offers/${offer._id}/edit`}
-            className="btn btn-outline-primary btn-sm"
-          >
+          <Link to={`/offers/${offer._id}/edit`} className="btn btn-outline-primary btn-sm">
             Edit
           </Link>
         )}

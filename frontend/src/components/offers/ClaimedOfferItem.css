@@ -1,17 +1,17 @@
 .claimed-offer-item {
-  background: #fff;
+  background: var(--surface);
   border-left: 8px solid var(--moss);
   border-radius: 4px;
   padding: 1.1rem 1.25rem;
 }
 
-.claimed-offer-item h3 {
+.claimed-offer-item h2 {
   font-size: 1.15rem;
   margin-bottom: 0.2rem;
 }
 
 .claimed-offer-item-meta {
-  color: #4a5571;
+  color: var(--text-muted);
   margin-bottom: 0.5rem;
 }
 

@@ -7,7 +7,7 @@
 }
 
 .requests-page-count {
-  color: #5b6680;
+  color: var(--text-soft);
   font-size: 0.95rem;
 }
 

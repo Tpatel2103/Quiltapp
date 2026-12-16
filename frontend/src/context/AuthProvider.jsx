@@ -24,10 +24,10 @@ function AuthProvider({ children }) {
     };
   }, []);
 
-  const login = useCallback(async (username, password) => {
+  const login = useCallback(async (username, password, remember = true) => {
     const data = await apiFetch("/api/auth/login", {
       method: "POST",
-      body: { username, password },
+      body: { username, password, remember },
     });
     setUser(data.user);
     return data.user;
@@ -42,14 +42,19 @@ function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  // Lets the profile page update the name shown in the navigation bar.
+  const updateUser = useCallback((changes) => {
+    setUser((current) => (current ? { ...current, ...changes } : current));
+  }, []);
+
   const logout = useCallback(async () => {
     await apiFetch("/api/auth/logout", { method: "POST" });
     setUser(null);
   }, []);
 
   const value = useMemo(
-    () => ({ user, checking, login, register, logout }),
-    [user, checking, login, register, logout],
+    () => ({ user, checking, login, register, logout, updateUser }),
+    [user, checking, login, register, logout, updateUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

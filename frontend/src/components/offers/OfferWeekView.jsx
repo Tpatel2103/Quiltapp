@@ -14,21 +14,16 @@ function OfferWeekView({ offers, currentUser, onClaim, onRelease, busyId }) {
   });
 
   return (
-    <div
-      className="offer-week-view"
-      role="region"
-      aria-label="Offers this week"
-      tabIndex={0}
-    >
+    <div className="offer-week-view" role="region" aria-label="Offers this week" tabIndex={0}>
       <ol className="offer-week-view-days">
         {days.map((day) => {
           const dayOffers = byDay[day.key] || [];
           return (
             <li key={day.key} className="offer-week-view-day">
-              <h3>
+              <h2>
                 {day.weekday}
                 <span>{day.label}</span>
-              </h3>
+              </h2>
               {dayOffers.length === 0 ? (
                 <p className="offer-week-view-empty">No offers yet</p>
               ) : (

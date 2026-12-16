@@ -28,7 +28,7 @@ function FeedbackForm({ offererName, onSubmit }) {
 
   return (
     <form className="feedback-form" onSubmit={handleSubmit}>
-      <h4>How was it with {offererName}?</h4>
+      <h3>How was it with {offererName}?</h3>
       {error && (
         <div className="alert alert-danger py-2" role="alert">
           {error}
@@ -46,11 +46,7 @@ function FeedbackForm({ offererName, onSubmit }) {
         value={comment}
         onChange={(e) => setComment(e.target.value)}
       />
-      <button
-        type="submit"
-        className="btn btn-primary btn-sm mt-2"
-        disabled={saving}
-      >
+      <button type="submit" className="btn btn-primary btn-sm mt-2" disabled={saving}>
         {saving ? "Sending…" : "Send feedback"}
       </button>
     </form>

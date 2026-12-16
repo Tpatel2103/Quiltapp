@@ -106,6 +106,7 @@ export async function assignHelper(id, user) {
       $set: {
         helper: { _id: user._id, displayName: user.displayName },
         status: "in progress",
+        helpedAt: new Date(),
         updatedAt: new Date(),
       },
     },

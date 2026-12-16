@@ -4,15 +4,11 @@ Community support and help exchange for students living away from family.
 
 **Authors:** Heta Vimaleshkumar Patel and Trupal Jageshkumar Patel
 
-**Class:** [CS 5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_online_fall_2026/)
+**Class:** [CS 5610 Web Development, Northeastern University](REPLACE_WITH_CLASS_LINK)
 
-**Live app:** https://quiltapp.onrender.com
+**Live app:** REPLACE_WITH_DEPLOYED_URL
 
-**Demo video:** https://youtu.be/PMfS5-C8Qus
-
-**Presentation video:** https://youtu.be/B0uSDcJKuvI
-
-**Slides:** https://docs.google.com/presentation/d/13tQG-h5nn3-b5C339QzsjwyMYvQN2s5Z/edit?usp=sharing
+**Demo video:** REPLACE_WITH_VIDEO_LINK
 
 **Design document:** [design-document.pdf](design-document.pdf) (Markdown version: [docs/design-document.md](docs/design-document.md))
 
@@ -138,8 +134,9 @@ npm run format    # Prettier for all files
 
 1. Push the repository to GitHub (`.env` is git-ignored).
 2. Create a Render **Web Service** from the repository.
-3. Build command: `npm install && npm install --prefix frontend --include=dev && npm run build --prefix frontend`. Start command: `npm start`.
-4. Add environment variables `MONGO_URI`, `DB_NAME`, `SESSION_SECRET`, `NODE_ENV=production`, and `NODE_VERSION=22`.
+3. Build command: `npm install && npm run build`. Start command: `npm start`.
+4. Add environment variables `MONGO_URI`, `DB_NAME`, `SESSION_SECRET`, and
+   `NODE_ENV=production`.
 5. In MongoDB Atlas, allow connections from Render's IP addresses.
 
 ## Project structure
@@ -150,8 +147,6 @@ auth/                  Password hashing and Passport strategy
 db/                    MongoDB connection and one module per collection
 routes/                auth, requests (Heta), offers (Trupal)
 seed/                  Synthetic data generators
-middleware/            requireAuth (protects logged-in routes)
-utils/                 Shared constants and query helpers
 design-document.pdf    Design document (PDF)
 docs/                  Design document (Markdown), mockups, screenshots, thumbnail
 frontend/src/

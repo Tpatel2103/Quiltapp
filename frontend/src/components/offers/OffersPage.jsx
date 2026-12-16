@@ -6,6 +6,7 @@ import OfferWeekView from "./OfferWeekView.jsx";
 import Pagination from "../shared/Pagination.jsx";
 import ActionNotice from "../shared/ActionNotice.jsx";
 import useAuth from "../../hooks/useAuth.js";
+import { endSentence } from "../../utils/format.js";
 import { apiFetch, toQueryString } from "../../api.js";
 import "./OffersPage.css";
 
@@ -149,7 +150,7 @@ function OffersPage() {
 
       {notice && notice.kind === "claimed" && (
         <ActionNotice
-          title={`You're in! You have a spot with ${notice.name}.`}
+          title={`You're in! You have a spot with ${endSentence(notice.name)}`}
           linkTo="/my-claims"
           linkLabel="See My claimed spots"
           onDismiss={() => setNotice(null)}

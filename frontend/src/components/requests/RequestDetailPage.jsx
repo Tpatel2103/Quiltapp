@@ -6,7 +6,7 @@ import Reputation from "../shared/Reputation.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import { apiFetch } from "../../api.js";
 import { CATEGORY_PATCH } from "../../constants.js";
-import { formatDate } from "../../utils/format.js";
+import { formatDate, endSentence } from "../../utils/format.js";
 import "./RequestDetailPage.css";
 
 // One request on its own page, with a shareable link — owned by Heta
@@ -113,7 +113,7 @@ function RequestDetailPage() {
 
       {helped && (
         <ActionNotice
-          title={`You're helping ${request.requester.displayName}. Thank you!`}
+          title={`You're helping ${endSentence(request.requester.displayName)} Thank you!`}
           linkTo="/my-requests?tab=helping"
           linkLabel="See it in My requests"
           onDismiss={() => setHelped(false)}

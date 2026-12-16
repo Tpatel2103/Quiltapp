@@ -5,6 +5,7 @@ import RequestCard from "./RequestCard.jsx";
 import Pagination from "../shared/Pagination.jsx";
 import ActionNotice from "../shared/ActionNotice.jsx";
 import useAuth from "../../hooks/useAuth.js";
+import { endSentence } from "../../utils/format.js";
 import { apiFetch, toQueryString } from "../../api.js";
 import "./RequestsPage.css";
 
@@ -93,7 +94,7 @@ function RequestsPage() {
 
       {notice && (
         <ActionNotice
-          title={`You're helping ${notice.name}. Thank you!`}
+          title={`You're helping ${endSentence(notice.name)} Thank you!`}
           linkTo="/my-requests?tab=helping"
           linkLabel="See it in My requests"
           onDismiss={() => setNotice(null)}

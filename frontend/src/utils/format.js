@@ -25,3 +25,8 @@ export function averageStars(feedback) {
   const total = feedback.reduce((sum, item) => sum + item.stars, 0);
   return Math.round((total / feedback.length) * 10) / 10;
 }
+
+// Ends a sentence with a name without doubling the period ("Glennie M." stays "Glennie M.").
+export function endSentence(text) {
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}

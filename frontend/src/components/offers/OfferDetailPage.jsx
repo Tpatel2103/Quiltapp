@@ -6,7 +6,7 @@ import Reputation from "../shared/Reputation.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import { apiFetch } from "../../api.js";
 import { CATEGORY_PATCH } from "../../constants.js";
-import { formatDate } from "../../utils/format.js";
+import { formatDate, endSentence } from "../../utils/format.js";
 import "./OfferDetailPage.css";
 
 // One offer on its own page, with a shareable link — owned by Trupal
@@ -120,7 +120,7 @@ function OfferDetailPage() {
 
       {notice === "claimed" && (
         <ActionNotice
-          title={`You're in! You have a spot with ${offer.offerer.displayName}.`}
+          title={`You're in! You have a spot with ${endSentence(offer.offerer.displayName)}`}
           linkTo="/my-claims"
           linkLabel="See My claimed spots"
           onDismiss={() => setNotice("")}

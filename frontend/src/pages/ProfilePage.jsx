@@ -43,7 +43,10 @@ function ProfilePage() {
         body: { displayName: name },
       });
       updateUser({ displayName: data.user.displayName });
-      setProfile((p) => ({ ...p, user: { ...p.user, displayName: data.user.displayName } }));
+      setProfile((p) => ({
+        ...p,
+        user: { ...p.user, displayName: data.user.displayName },
+      }));
       setSaved("Your display name was updated on all your posts.");
     } catch (err) {
       setError(err.message);
@@ -64,7 +67,10 @@ function ProfilePage() {
 
   const { user, stats } = profile;
   const memberSince = user.createdAt
-    ? new Date(user.createdAt).toLocaleDateString(undefined, { month: "long", year: "numeric" })
+    ? new Date(user.createdAt).toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric",
+      })
     : null;
   const cards = [
     { label: "Requests posted", value: stats.requestsPosted },

@@ -63,7 +63,11 @@ function OfferDetailPage() {
   let action;
   if (!user) {
     action = (
-      <Link to="/login" state={{ from: location.pathname }} className="btn btn-primary">
+      <Link
+        to="/login"
+        state={{ from: location.pathname }}
+        className="btn btn-primary"
+      >
         Log in to claim a spot
       </Link>
     );
@@ -103,7 +107,9 @@ function OfferDetailPage() {
       </button>
     );
   } else if (!offer.youClaimed) {
-    action = <p className="offer-detail-note">This offer is not taking new people.</p>;
+    action = (
+      <p className="offer-detail-note">This offer is not taking new people.</p>
+    );
   }
 
   return (
@@ -140,7 +146,10 @@ function OfferDetailPage() {
         <div className="offer-detail-spots">
           <span className="offer-detail-squares" aria-hidden="true">
             {Array.from({ length: offer.spots }, (_, i) => (
-              <span key={i} className={i < offer.claims.length ? "is-taken" : ""} />
+              <span
+                key={i}
+                className={i < offer.claims.length ? "is-taken" : ""}
+              />
             ))}
           </span>
           <span>
@@ -176,7 +185,8 @@ function OfferDetailPage() {
 
         {offer.contactNote && (
           <p className="offer-detail-contact">
-            <b>{isOwner ? "Your contact note:" : "How to reach them:"}</b> {offer.contactNote}
+            <b>{isOwner ? "Your contact note:" : "How to reach them:"}</b>{" "}
+            {offer.contactNote}
           </p>
         )}
 

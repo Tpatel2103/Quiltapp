@@ -62,7 +62,11 @@ function RequestDetailPage() {
   let action;
   if (!user) {
     action = (
-      <Link to="/login" state={{ from: location.pathname }} className="btn btn-primary">
+      <Link
+        to="/login"
+        state={{ from: location.pathname }}
+        className="btn btn-primary"
+      >
         Log in to help
       </Link>
     );
@@ -70,7 +74,10 @@ function RequestDetailPage() {
     action = (
       <div className="request-detail-actions">
         {request.status !== "completed" && (
-          <Link to={`/requests/${request._id}/edit`} className="btn btn-primary">
+          <Link
+            to={`/requests/${request._id}/edit`}
+            className="btn btn-primary"
+          >
             Edit request
           </Link>
         )}
@@ -81,12 +88,21 @@ function RequestDetailPage() {
     );
   } else if (request.status === "open") {
     action = (
-      <button type="button" className="btn btn-primary" disabled={busy} onClick={handleHelp}>
+      <button
+        type="button"
+        className="btn btn-primary"
+        disabled={busy}
+        onClick={handleHelp}
+      >
         I can help
       </button>
     );
   } else if (!isHelper) {
-    action = <p className="request-detail-note">Someone is already helping with this request.</p>;
+    action = (
+      <p className="request-detail-note">
+        Someone is already helping with this request.
+      </p>
+    );
   }
 
   return (
@@ -118,7 +134,9 @@ function RequestDetailPage() {
           <div>
             <dt>Urgency</dt>
             <dd>
-              <span className={`request-detail-urgency urgency-${request.urgency}`}>
+              <span
+                className={`request-detail-urgency urgency-${request.urgency}`}
+              >
                 {request.urgency}
               </span>
             </dd>
@@ -152,7 +170,8 @@ function RequestDetailPage() {
 
         {(isOwner || isHelper) && request.contactNote && (
           <p className="request-detail-contact">
-            <b>{isHelper ? "How to reach them:" : "Your contact note:"}</b> {request.contactNote}
+            <b>{isHelper ? "How to reach them:" : "Your contact note:"}</b>{" "}
+            {request.contactNote}
           </p>
         )}
 

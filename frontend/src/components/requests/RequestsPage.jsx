@@ -77,11 +77,14 @@ function RequestsPage() {
           <h1 className="page-title">Open requests</h1>
           <p className="page-lede">
             People nearby who need a hand. Pick one you can help with. Going
-            somewhere anyway? Share the trip on the <Link to="/offers">Offers</Link>{" "}
-            page.
+            somewhere anyway? Share the trip on the{" "}
+            <Link to="/offers">Offers</Link> page.
           </p>
         </div>
-        <Link to={user ? "/requests/new" : "/login"} className="btn btn-primary">
+        <Link
+          to={user ? "/requests/new" : "/login"}
+          className="btn btn-primary"
+        >
           Ask for help
         </Link>
       </div>
@@ -117,7 +120,12 @@ function RequestsPage() {
             type="button"
             className="btn btn-outline-primary"
             onClick={() =>
-              handleFiltersChange({ search: "", category: "", area: "", sort: "urgency" })
+              handleFiltersChange({
+                search: "",
+                category: "",
+                area: "",
+                sort: "urgency",
+              })
             }
           >
             Show all requests
@@ -138,7 +146,11 @@ function RequestsPage() {
         </ul>
       )}
 
-      <Pagination page={page} totalPages={result.totalPages} onPageChange={setPage} />
+      <Pagination
+        page={page}
+        totalPages={result.totalPages}
+        onPageChange={setPage}
+      />
     </section>
   );
 }

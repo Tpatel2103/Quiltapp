@@ -129,8 +129,18 @@
 }
 
 /* Readable backgrounds for white text in the hero quilt */
-.home-quilt-patch.patch-rose { background: var(--rose-deep); }
-.home-quilt-patch.patch-moss { background: var(--moss-deep); }
-.home-quilt-patch.patch-clay { background: var(--clay-deep); }
-.home-quilt-patch.patch-sky { background: var(--sky-deep); }
-.home-quilt-patch.patch-stone { background: var(--stone-deep); }
+.home-quilt-patch.patch-rose {
+  background: var(--rose-deep);
+}
+.home-quilt-patch.patch-moss {
+  background: var(--moss-deep);
+}
+.home-quilt-patch.patch-clay {
+  background: var(--clay-deep);
+}
+.home-quilt-patch.patch-sky {
+  background: var(--sky-deep);
+}
+.home-quilt-patch.patch-stone {
+  background: var(--stone-deep);
+}

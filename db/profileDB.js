@@ -29,10 +29,21 @@ export async function renameEverywhere(userId, displayName) {
   const requests = db.collection("helpRequests");
   const offers = db.collection("helpOffers");
   await Promise.all([
-    db.collection("users").updateOne({ _id: userId }, { $set: { displayName } }),
-    requests.updateMany({ "requester._id": userId }, { $set: { "requester.displayName": displayName } }),
-    requests.updateMany({ "helper._id": userId }, { $set: { "helper.displayName": displayName } }),
-    offers.updateMany({ "offerer._id": userId }, { $set: { "offerer.displayName": displayName } }),
+    db
+      .collection("users")
+      .updateOne({ _id: userId }, { $set: { displayName } }),
+    requests.updateMany(
+      { "requester._id": userId },
+      { $set: { "requester.displayName": displayName } },
+    ),
+    requests.updateMany(
+      { "helper._id": userId },
+      { $set: { "helper.displayName": displayName } },
+    ),
+    offers.updateMany(
+      { "offerer._id": userId },
+      { $set: { "offerer.displayName": displayName } },
+    ),
     offers.updateMany(
       { "claims.userId": userId },
       { $set: { "claims.$[c].displayName": displayName } },

@@ -77,7 +77,11 @@ function LoginPage() {
             Remember me on this device
           </label>
         </div>
-        <button type="submit" className="btn btn-primary w-100" disabled={submitting}>
+        <button
+          type="submit"
+          className="btn btn-primary w-100"
+          disabled={submitting}
+        >
           {submitting ? "Logging in…" : "Log in"}
         </button>
         <p className="login-page-switch">

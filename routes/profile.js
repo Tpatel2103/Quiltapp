@@ -27,7 +27,9 @@ router.patch("/", requireAuth, async (req, res, next) => {
   try {
     const displayName = cleanText(req.body.displayName, 50);
     if (!displayName) {
-      return res.status(400).json({ error: "Enter a display name of up to 50 characters." });
+      return res
+        .status(400)
+        .json({ error: "Enter a display name of up to 50 characters." });
     }
     await renameEverywhere(req.user._id, displayName);
     res.json({

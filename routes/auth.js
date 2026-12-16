@@ -68,7 +68,8 @@ router.post("/login", (req, res, next) => {
       if (loginErr) return next(loginErr);
       // "Remember me": keep the session for 30 days; otherwise it ends
       // when the browser closes.
-      req.session.cookie.maxAge = req.body.remember === false ? null : THIRTY_DAYS_MS;
+      req.session.cookie.maxAge =
+        req.body.remember === false ? null : THIRTY_DAYS_MS;
       return res.json({ user: publicUser(user) });
     });
   })(req, res, next);

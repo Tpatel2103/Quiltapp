@@ -3,7 +3,15 @@ import { Link } from "react-router-dom";
 import "./ActionNotice.css";
 
 // Confirmation shown after an action, with an optional detail line and a next step.
-function ActionNotice({ title, children, linkTo, linkLabel, actionLabel, onAction, onDismiss }) {
+function ActionNotice({
+  title,
+  children,
+  linkTo,
+  linkLabel,
+  actionLabel,
+  onAction,
+  onDismiss,
+}) {
   return (
     <div className="action-notice" role="status">
       <div className="action-notice-body">
@@ -17,12 +25,20 @@ function ActionNotice({ title, children, linkTo, linkLabel, actionLabel, onActio
           </Link>
         )}
         {onAction && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={onAction}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={onAction}
+          >
             {actionLabel}
           </button>
         )}
         {onDismiss && (
-          <button type="button" className="btn btn-outline-secondary btn-sm" onClick={onDismiss}>
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            onClick={onDismiss}
+          >
             Dismiss
           </button>
         )}

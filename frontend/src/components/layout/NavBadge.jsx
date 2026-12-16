@@ -7,7 +7,10 @@ function NavBadge({ count }) {
   return (
     <span className="nav-badge">
       {count > 9 ? "9+" : count}
-      <span className="visually-hidden"> new {count === 1 ? "update" : "updates"}</span>
+      <span className="visually-hidden">
+        {" "}
+        new {count === 1 ? "update" : "updates"}
+      </span>
     </span>
   );
 }

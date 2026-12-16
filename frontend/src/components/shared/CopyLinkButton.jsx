@@ -17,7 +17,11 @@ function CopyLinkButton() {
 
   return (
     <div className="copy-link">
-      <button type="button" className="btn btn-outline-primary btn-sm" onClick={copy}>
+      <button
+        type="button"
+        className="btn btn-outline-primary btn-sm"
+        onClick={copy}
+      >
         Copy link
       </button>
       <span className="copy-link-status" role="status">

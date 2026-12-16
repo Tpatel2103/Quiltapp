@@ -109,6 +109,12 @@
 }
 
 /* Readable backgrounds for white text on earned patches */
-.helper-patch.is-earned.patch-moss { background: var(--moss-deep); }
-.helper-patch.is-earned.patch-rose { background: var(--rose-deep); }
-.helper-patch.is-earned.patch-sky { background: var(--sky-deep); }
+.helper-patch.is-earned.patch-moss {
+  background: var(--moss-deep);
+}
+.helper-patch.is-earned.patch-rose {
+  background: var(--rose-deep);
+}
+.helper-patch.is-earned.patch-sky {
+  background: var(--sky-deep);
+}

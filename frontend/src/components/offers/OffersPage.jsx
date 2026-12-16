@@ -39,7 +39,9 @@ function OffersPage() {
     const { search, category, area } = filters;
     const request =
       view === "week"
-        ? apiFetch(`/api/offers/week?${toQueryString({ search, category, area })}`)
+        ? apiFetch(
+            `/api/offers/week?${toQueryString({ search, category, area })}`,
+          )
         : apiFetch(`/api/offers?${toQueryString({ ...filters, page })}`);
 
     request
@@ -117,13 +119,20 @@ function OffersPage() {
             {loading ? "Loading offers…" : countText}
           </p>
           <p className="offers-page-legend">
-            <span className="offers-page-legend-square is-taken" aria-hidden="true" />
+            <span
+              className="offers-page-legend-square is-taken"
+              aria-hidden="true"
+            />
             Spot taken
             <span className="offers-page-legend-square" aria-hidden="true" />
             Spot open
           </p>
         </div>
-        <div className="offers-page-views" role="group" aria-label="View offers as">
+        <div
+          className="offers-page-views"
+          role="group"
+          aria-label="View offers as"
+        >
           {VIEWS.map((v) => (
             <button
               key={v.id}
@@ -179,7 +188,12 @@ function OffersPage() {
             type="button"
             className="btn btn-outline-primary"
             onClick={() =>
-              handleFiltersChange({ search: "", category: "", area: "", sort: "soonest" })
+              handleFiltersChange({
+                search: "",
+                category: "",
+                area: "",
+                sort: "soonest",
+              })
             }
           >
             Show all offers
@@ -202,7 +216,11 @@ function OffersPage() {
               </li>
             ))}
           </ul>
-          <Pagination page={page} totalPages={result.totalPages} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            totalPages={result.totalPages}
+            onPageChange={setPage}
+          />
         </>
       )}
     </section>

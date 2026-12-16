@@ -100,10 +100,18 @@ function Dashboard({ user }) {
       apiFetch("/api/offers/mine"),
       apiFetch("/api/offers/claimed"),
     ])
-      .then(([profile, activeRequests, completedRequests, myOffers, claimed]) => {
-        setData({ stats: profile.stats, activeRequests, completedRequests, myOffers, claimed });
-        setError("");
-      })
+      .then(
+        ([profile, activeRequests, completedRequests, myOffers, claimed]) => {
+          setData({
+            stats: profile.stats,
+            activeRequests,
+            completedRequests,
+            myOffers,
+            claimed,
+          });
+          setError("");
+        },
+      )
       .catch((err) => setError(err.message));
   }, []);
 
@@ -138,7 +146,7 @@ function Dashboard({ user }) {
             Welcome back, {user.displayName}
           </h1>
           <p className="page-lede">
-            Here is what's happening in your Quilt.
+            Here is what&rsquo;s happening in your Quilt.
             <Reputation reputation={data.stats.reputation} />
           </p>
         </div>
@@ -156,7 +164,7 @@ function Dashboard({ user }) {
         <div className="dashboard-panel dashboard-attention">
           <h2>Needs your attention</h2>
           {attention.length === 0 ? (
-            <p className="dashboard-empty">You're all caught up.</p>
+            <p className="dashboard-empty">You&rsquo;re all caught up.</p>
           ) : (
             <ul className="dashboard-list">
               {attention.map((item) => (
@@ -175,13 +183,16 @@ function Dashboard({ user }) {
           <h2>Coming up</h2>
           {upcoming.length === 0 ? (
             <p className="dashboard-empty">
-              No trips coming up. <Link to="/offers">Browse offers</Link> to join one.
+              No trips coming up. <Link to="/offers">Browse offers</Link> to
+              join one.
             </p>
           ) : (
             <ul className="dashboard-list dashboard-upcoming">
               {upcoming.map((trip) => (
                 <li key={trip.key}>
-                  <span className="dashboard-date">{formatDate(trip.date)}</span>
+                  <span className="dashboard-date">
+                    {formatDate(trip.date)}
+                  </span>
                   <span>
                     <Link to={trip.to}>{trip.title}</Link>
                     <span className="dashboard-detail">{trip.detail}</span>
@@ -205,7 +216,8 @@ function Dashboard({ user }) {
 
       <p className="dashboard-browse">
         <Link to="/requests">Browse open requests</Link> ·{" "}
-        <Link to="/offers">Browse offers</Link> · <Link to="/profile">Your profile</Link>
+        <Link to="/offers">Browse offers</Link> ·{" "}
+        <Link to="/profile">Your profile</Link>
       </p>
     </section>
   );

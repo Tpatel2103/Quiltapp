@@ -13,7 +13,11 @@ function NavBar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [activity, setActivity] = useState({ myRequests: 0, myOffers: 0, claimed: 0 });
+  const [activity, setActivity] = useState({
+    myRequests: 0,
+    myOffers: 0,
+    claimed: 0,
+  });
 
   const close = () => setOpen(false);
 
@@ -69,7 +73,10 @@ function NavBar() {
           Menu
         </button>
 
-        <ul id="main-menu" className={`navbar-quilt-links ${open ? "is-open" : ""}`}>
+        <ul
+          id="main-menu"
+          className={`navbar-quilt-links ${open ? "is-open" : ""}`}
+        >
           <li>
             <NavLink to="/requests" onClick={close}>
               Requests
@@ -101,7 +108,11 @@ function NavBar() {
                 </NavLink>
               </li>
               <li className="navbar-quilt-user">
-                <NavLink to="/profile" onClick={close} className="navbar-quilt-profile">
+                <NavLink
+                  to="/profile"
+                  onClick={close}
+                  className="navbar-quilt-profile"
+                >
                   {user.displayName}
                 </NavLink>
                 <ThemeToggle />
@@ -125,7 +136,11 @@ function NavBar() {
                 <ThemeToggle />
               </li>
               <li>
-                <Link to="/register" className="btn btn-sm navbar-quilt-cta" onClick={close}>
+                <Link
+                  to="/register"
+                  className="btn btn-sm navbar-quilt-cta"
+                  onClick={close}
+                >
                   Join Quilt
                 </Link>
               </li>

@@ -7,7 +7,9 @@ export function getTheme() {
   } catch {
     // Storage can be unavailable; fall back to the system setting.
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 export function applyTheme(theme) {

@@ -11,15 +11,32 @@ export async function getReputation(userIds) {
       .collection("helpRequests")
       .aggregate([
         { $match: { "helper._id": { $in: unique }, rating: { $ne: null } } },
-        { $group: { _id: "$helper._id", total: { $sum: "$rating.stars" }, count: { $sum: 1 } } },
+        {
+          $group: {
+            _id: "$helper._id",
+            total: { $sum: "$rating.stars" },
+            count: { $sum: 1 },
+          },
+        },
       ])
       .toArray(),
     db
       .collection("helpOffers")
       .aggregate([
-        { $match: { "offerer._id": { $in: unique }, "feedback.0": { $exists: true } } },
+        {
+          $match: {
+            "offerer._id": { $in: unique },
+            "feedback.0": { $exists: true },
+          },
+        },
         { $unwind: "$feedback" },
-        { $group: { _id: "$offerer._id", total: { $sum: "$feedback.stars" }, count: { $sum: 1 } } },
+        {
+          $group: {
+            _id: "$offerer._id",
+            total: { $sum: "$feedback.stars" },
+            count: { $sum: 1 },
+          },
+        },
       ])
       .toArray(),
   ]);
@@ -43,6 +60,9 @@ export async function attachReputation(items, field) {
   const reputation = await getReputation(items.map((item) => item[field]._id));
   return items.map((item) => ({
     ...item,
-    [field]: { ...item[field], reputation: reputation[String(item[field]._id)] || null },
+    [field]: {
+      ...item[field],
+      reputation: reputation[String(item[field]._id)] || null,
+    },
   }));
 }

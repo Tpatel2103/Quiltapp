@@ -1,13 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ClaimedOfferItem from "./ClaimedOfferItem.jsx";
 import useAuth from "../../hooks/useAuth.js";
+import useAutoRefresh from "../../hooks/useAutoRefresh.js";
 import { apiFetch } from "../../api.js";
+import { markSeen } from "../../utils/lastSeen.js";
 import "./ClaimedOffersPage.css";
 
 // Offers you claimed a spot on — owned by Trupal Jageshkumar Patel
 function ClaimedOffersPage() {
   const { user } = useAuth();
+
+  // Opening this page clears its notification badge.
+  useEffect(() => {
+    if (user) markSeen(user._id, "claimed");
+  }, [user]);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -34,6 +41,14 @@ function ClaimedOffersPage() {
   }, [reloadKey]);
 
   const reload = () => setReloadKey((n) => n + 1);
+
+  // Quietly pick up changes, such as the offer being marked completed.
+  const refresh = useCallback(() => {
+    apiFetch("/api/offers/claimed")
+      .then(setItems)
+      .catch(() => {});
+  }, []);
+  useAutoRefresh(refresh);
 
   async function handleRelease(offer) {
     if (!window.confirm(`Release your spot on “${offer.title}”?`)) return;

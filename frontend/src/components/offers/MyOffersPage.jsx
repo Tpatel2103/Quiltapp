@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import MyOfferItem from "./MyOfferItem.jsx";
 import HelperPatches from "./HelperPatches.jsx";
+import ActionNotice from "../shared/ActionNotice.jsx";
+import useAutoRefresh from "../../hooks/useAutoRefresh.js";
+import useAuth from "../../hooks/useAuth.js";
 import { apiFetch } from "../../api.js";
+import { markSeen } from "../../utils/lastSeen.js";
 import "./MyOffersPage.css";
 
 // Manage your own offers — owned by Trupal Jageshkumar Patel
@@ -12,7 +16,19 @@ const TABS = [
 ];
 
 function MyOffersPage() {
-  const [tab, setTab] = useState("current");
+  const { user } = useAuth();
+
+  // Opening this page clears its notification badge.
+  useEffect(() => {
+    if (user) markSeen(user._id, "offers");
+  }, [user]);
+  const [searchParams] = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const [tab, setTab] = useState(
+    TABS.some((t) => t.id === requestedTab) ? requestedTab : "current",
+  );
+  const [query, setQuery] = useState("");
+  const [notice, setNotice] = useState(null);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -41,6 +57,21 @@ function MyOffersPage() {
 
   const reload = () => setReloadKey((n) => n + 1);
 
+  // Quietly pick up changes other people make (new claims, feedback).
+  const refresh = useCallback(() => {
+    const { url } = TABS.find((t) => t.id === tab);
+    apiFetch(url)
+      .then(setItems)
+      .catch(() => {});
+  }, [tab]);
+  useAutoRefresh(refresh);
+
+  function showTab(id) {
+    setTab(id);
+    setNotice(null);
+    setQuery("");
+  }
+
   async function handleStatusChange(offer, status) {
     try {
       await apiFetch(`/api/offers/${offer._id}/status`, {
@@ -48,14 +79,21 @@ function MyOffersPage() {
         body: { status },
       });
       reload();
+      if (status === "completed") {
+        setNotice({
+          title: `“${offer.title}” is completed.`,
+          text: "It moved to Past offers, where feedback from people who joined will appear.",
+          actionLabel: "View past offers",
+          tab: "past",
+        });
+      }
     } catch (err) {
       setError(err.message);
     }
   }
 
   async function handleDelete(offer) {
-    if (!window.confirm(`Delete “${offer.title}”? This can't be undone.`))
-      return;
+    if (!window.confirm(`Delete “${offer.title}”? This can't be undone.`)) return;
     try {
       await apiFetch(`/api/offers/${offer._id}`, { method: "DELETE" });
       reload();
@@ -63,6 +101,10 @@ function MyOffersPage() {
       setError(err.message);
     }
   }
+
+  const visible = items.filter((o) =>
+    o.title.toLowerCase().includes(query.trim().toLowerCase()),
+  );
 
   return (
     <section>
@@ -75,7 +117,7 @@ function MyOffersPage() {
           </p>
         </div>
         <Link to="/offers/new" className="btn btn-primary">
-          Post an offer
+          Offer help
         </Link>
       </div>
 
@@ -88,16 +130,42 @@ function MyOffersPage() {
             type="button"
             className={`btn ${tab === t.id ? "btn-primary" : "btn-outline-primary"}`}
             aria-pressed={tab === t.id}
-            onClick={() => setTab(t.id)}
+            onClick={() => showTab(t.id)}
           >
             {t.label}
           </button>
         ))}
       </div>
 
+      {notice && (
+        <ActionNotice
+          title={notice.title}
+          actionLabel={notice.actionLabel}
+          onAction={() => showTab(notice.tab)}
+          onDismiss={() => setNotice(null)}
+        >
+          <p>{notice.text}</p>
+        </ActionNotice>
+      )}
       {error && (
         <div className="alert alert-danger" role="alert">
           {error}
+        </div>
+      )}
+
+      {items.length > 0 && (
+        <div className="my-offers-page-search">
+          <label htmlFor="my-offers-search" className="form-label">
+            Find an offer
+          </label>
+          <input
+            id="my-offers-search"
+            type="search"
+            className="form-control"
+            placeholder="Search by title"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
         </div>
       )}
 
@@ -110,9 +178,13 @@ function MyOffersPage() {
         </p>
       )}
 
+      {!loading && items.length > 0 && visible.length === 0 && (
+        <p className="my-offers-page-empty">No offers match “{query}”.</p>
+      )}
+
       <ul className="my-offers-page-list">
         {!loading &&
-          items.map((offer) => (
+          visible.map((offer) => (
             <li key={offer._id}>
               <MyOfferItem
                 offer={offer}

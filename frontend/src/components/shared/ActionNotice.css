@@ -1,0 +1,26 @@
+.action-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  background: var(--tint-green);
+  border-left: 6px solid var(--moss);
+  border-radius: 4px;
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.25rem;
+}
+
+.action-notice-title {
+  font-weight: 700;
+  margin: 0;
+}
+
+.action-notice-body p {
+  margin: 0.15rem 0 0;
+}
+
+.action-notice-actions {
+  display: flex;
+  gap: 0.5rem;
+}

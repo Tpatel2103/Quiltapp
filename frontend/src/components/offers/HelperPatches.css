@@ -3,7 +3,7 @@
   grid-template-columns: minmax(200px, 1fr) 2fr;
   gap: 1.25rem;
   align-items: center;
-  background: #fff;
+  background: var(--surface);
   border-radius: 6px;
   padding: 1.1rem 1.25rem;
   margin: 1.25rem 0;
@@ -17,7 +17,7 @@
 
 .helper-patches-summary p {
   margin: 0;
-  color: #4a5571;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -59,8 +59,8 @@
 }
 
 .helper-patch.is-locked {
-  background: var(--linen);
-  color: #5b6680;
+  background: var(--page);
+  color: var(--text-soft);
   outline: 2px dashed var(--thread);
   outline-offset: -2px;
 }
@@ -79,7 +79,7 @@
 }
 
 .helper-patches-loading {
-  color: #5b6680;
+  color: var(--text-soft);
 }
 
 @media (max-width: 720px) {
@@ -91,3 +91,24 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.helper-patches-summary .helper-patches-explain {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.helper-patch-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+.helper-patch {
+  aspect-ratio: auto;
+  min-height: 120px;
+}
+
+/* Readable backgrounds for white text on earned patches */
+.helper-patch.is-earned.patch-moss { background: var(--moss-deep); }
+.helper-patch.is-earned.patch-rose { background: var(--rose-deep); }
+.helper-patch.is-earned.patch-sky { background: var(--sky-deep); }

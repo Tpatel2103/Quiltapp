@@ -4,6 +4,7 @@ import { createUser, findUserByUsername } from "../db/usersDB.js";
 import { hashPassword } from "../auth/password.js";
 
 const router = express.Router();
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 const publicUser = (user) => ({
   _id: user._id,
@@ -65,6 +66,9 @@ router.post("/login", (req, res, next) => {
     }
     req.login(user, (loginErr) => {
       if (loginErr) return next(loginErr);
+      // "Remember me": keep the session for 30 days; otherwise it ends
+      // when the browser closes.
+      req.session.cookie.maxAge = req.body.remember === false ? null : THIRTY_DAYS_MS;
       return res.json({ user: publicUser(user) });
     });
   })(req, res, next);

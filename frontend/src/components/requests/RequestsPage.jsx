@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import RequestFilters from "./RequestFilters.jsx";
 import RequestCard from "./RequestCard.jsx";
 import Pagination from "../shared/Pagination.jsx";
+import ActionNotice from "../shared/ActionNotice.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import { apiFetch, toQueryString } from "../../api.js";
 import "./RequestsPage.css";
@@ -20,7 +21,7 @@ function RequestsPage() {
   const [result, setResult] = useState({ items: [], total: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -51,12 +52,16 @@ function RequestsPage() {
 
   async function handleHelp(request) {
     setBusyId(request._id);
-    setNotice("");
+    setNotice(null);
     try {
-      await apiFetch(`/api/requests/${request._id}/help`, { method: "POST" });
-      setNotice(
-        `Thanks for helping! Find how to reach ${request.requester.displayName} under My requests, in the Helping tab.`,
-      );
+      const updated = await apiFetch(`/api/requests/${request._id}/help`, {
+        method: "POST",
+      });
+      setNotice({
+        name: request.requester.displayName,
+        contact: updated.contactNote,
+      });
+      setError("");
       setReloadKey((n) => n + 1);
     } catch (err) {
       setError(err.message);
@@ -71,23 +76,29 @@ function RequestsPage() {
         <div>
           <h1 className="page-title">Open requests</h1>
           <p className="page-lede">
-            People nearby who could use a hand. Pick one you can help with.
+            People nearby who need a hand. Pick one you can help with. Going
+            somewhere anyway? Share the trip on the <Link to="/offers">Offers</Link>{" "}
+            page.
           </p>
         </div>
-        <Link
-          to={user ? "/requests/new" : "/login"}
-          className="btn btn-primary"
-        >
-          Post a request
+        <Link to={user ? "/requests/new" : "/login"} className="btn btn-primary">
+          Ask for help
         </Link>
       </div>
 
       <RequestFilters filters={filters} onChange={handleFiltersChange} />
 
       {notice && (
-        <div className="alert alert-success" role="status">
-          {notice}
-        </div>
+        <ActionNotice
+          title={`You're helping ${notice.name}. Thank you!`}
+          linkTo="/my-requests?tab=helping"
+          linkLabel="See it in My requests"
+          onDismiss={() => setNotice(null)}
+        >
+          <p>
+            <b>How to reach them:</b> {notice.contact}
+          </p>
+        </ActionNotice>
       )}
       {error && (
         <div className="alert alert-danger" role="alert">
@@ -106,12 +117,7 @@ function RequestsPage() {
             type="button"
             className="btn btn-outline-primary"
             onClick={() =>
-              handleFiltersChange({
-                search: "",
-                category: "",
-                area: "",
-                sort: "urgency",
-              })
+              handleFiltersChange({ search: "", category: "", area: "", sort: "urgency" })
             }
           >
             Show all requests
@@ -132,11 +138,7 @@ function RequestsPage() {
         </ul>
       )}
 
-      <Pagination
-        page={page}
-        totalPages={result.totalPages}
-        onPageChange={setPage}
-      />
+      <Pagination page={page} totalPages={result.totalPages} onPageChange={setPage} />
     </section>
   );
 }

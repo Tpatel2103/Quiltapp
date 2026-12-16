@@ -4,6 +4,7 @@ import OfferFilters from "./OfferFilters.jsx";
 import OfferCard from "./OfferCard.jsx";
 import OfferWeekView from "./OfferWeekView.jsx";
 import Pagination from "../shared/Pagination.jsx";
+import ActionNotice from "../shared/ActionNotice.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import { apiFetch, toQueryString } from "../../api.js";
 import "./OffersPage.css";
@@ -28,7 +29,7 @@ function OffersPage() {
   const [weekItems, setWeekItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -38,9 +39,7 @@ function OffersPage() {
     const { search, category, area } = filters;
     const request =
       view === "week"
-        ? apiFetch(
-            `/api/offers/week?${toQueryString({ search, category, area })}`,
-          )
+        ? apiFetch(`/api/offers/week?${toQueryString({ search, category, area })}`)
         : apiFetch(`/api/offers?${toQueryString({ ...filters, page })}`);
 
     request
@@ -66,12 +65,16 @@ function OffersPage() {
     setPage(1);
   }
 
-  async function runAction(offer, method, message) {
+  async function runAction(offer, method) {
     setBusyId(offer._id);
-    setNotice("");
+    setNotice(null);
     try {
-      await apiFetch(`/api/offers/${offer._id}/claim`, { method });
-      setNotice(message);
+      const data = await apiFetch(`/api/offers/${offer._id}/claim`, { method });
+      setNotice(
+        method === "POST"
+          ? { kind: "claimed", name: data.offerer, contact: data.contactNote }
+          : { kind: "released" },
+      );
       setError("");
       setReloadKey((n) => n + 1);
     } catch (err) {
@@ -81,15 +84,8 @@ function OffersPage() {
     }
   }
 
-  const handleClaim = (offer) =>
-    runAction(
-      offer,
-      "POST",
-      `Spot claimed. Find how to reach ${offer.offerer.displayName} under My claimed spots.`,
-    );
-
-  const handleRelease = (offer) =>
-    runAction(offer, "DELETE", "You released your spot.");
+  const handleClaim = (offer) => runAction(offer, "POST");
+  const handleRelease = (offer) => runAction(offer, "DELETE");
 
   const count = view === "week" ? weekItems.length : result.total;
   const countText =
@@ -103,26 +99,31 @@ function OffersPage() {
         <div>
           <h1 className="page-title">Offers of help</h1>
           <p className="page-lede">
-            Trips and time people are already giving. Claim a spot instead of
-            posting a request.
+            Trips and time people are already giving. Join one by claiming a
+            spot. Need something specific? Ask on the{" "}
+            <Link to="/requests">Requests</Link> page.
           </p>
         </div>
         <Link to={user ? "/offers/new" : "/login"} className="btn btn-primary">
-          Post an offer
+          Offer help
         </Link>
       </div>
 
       <OfferFilters filters={filters} onChange={handleFiltersChange} />
 
       <div className="offers-page-toolbar">
-        <p className="offers-page-count" aria-live="polite">
-          {loading ? "Loading offers…" : countText}
-        </p>
-        <div
-          className="offers-page-views"
-          role="group"
-          aria-label="View offers as"
-        >
+        <div className="offers-page-info">
+          <p className="offers-page-count" aria-live="polite">
+            {loading ? "Loading offers…" : countText}
+          </p>
+          <p className="offers-page-legend">
+            <span className="offers-page-legend-square is-taken" aria-hidden="true" />
+            Spot taken
+            <span className="offers-page-legend-square" aria-hidden="true" />
+            Spot open
+          </p>
+        </div>
+        <div className="offers-page-views" role="group" aria-label="View offers as">
           {VIEWS.map((v) => (
             <button
               key={v.id}
@@ -137,10 +138,23 @@ function OffersPage() {
         </div>
       </div>
 
-      {notice && (
-        <div className="alert alert-success" role="status">
-          {notice}
-        </div>
+      {notice && notice.kind === "claimed" && (
+        <ActionNotice
+          title={`You're in! You have a spot with ${notice.name}.`}
+          linkTo="/my-claims"
+          linkLabel="See My claimed spots"
+          onDismiss={() => setNotice(null)}
+        >
+          <p>
+            <b>How to reach them:</b> {notice.contact}
+          </p>
+        </ActionNotice>
+      )}
+      {notice && notice.kind === "released" && (
+        <ActionNotice
+          title="Your spot is now open for someone else."
+          onDismiss={() => setNotice(null)}
+        />
       )}
       {error && (
         <div className="alert alert-danger" role="alert">
@@ -165,12 +179,7 @@ function OffersPage() {
             type="button"
             className="btn btn-outline-primary"
             onClick={() =>
-              handleFiltersChange({
-                search: "",
-                category: "",
-                area: "",
-                sort: "soonest",
-              })
+              handleFiltersChange({ search: "", category: "", area: "", sort: "soonest" })
             }
           >
             Show all offers
@@ -193,11 +202,7 @@ function OffersPage() {
               </li>
             ))}
           </ul>
-          <Pagination
-            page={page}
-            totalPages={result.totalPages}
-            onPageChange={setPage}
-          />
+          <Pagination page={page} totalPages={result.totalPages} onPageChange={setPage} />
         </>
       )}
     </section>

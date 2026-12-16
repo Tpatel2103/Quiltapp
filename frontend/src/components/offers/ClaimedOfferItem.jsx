@@ -11,7 +11,7 @@ function ClaimedOfferItem({ offer, currentUserId, onRelease, onFeedback }) {
 
   return (
     <article className="claimed-offer-item">
-      <h3>{offer.title}</h3>
+      <h2>{offer.title}</h2>
       <p className="claimed-offer-item-meta">
         With {offer.offerer.displayName} on {formatDate(offer.date)},{" "}
         {offer.availability}. {offer.area}. Status: {offer.status}.

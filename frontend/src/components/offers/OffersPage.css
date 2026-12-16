@@ -16,7 +16,7 @@
 }
 
 .offers-page-count {
-  color: #5b6680;
+  color: var(--text-soft);
   font-size: 0.95rem;
   margin: 0;
 }
@@ -24,14 +24,14 @@
 /* View switch styled as two fabric swatches. */
 .offers-page-views {
   display: inline-flex;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--text);
   border-radius: 6px;
   overflow: hidden;
 }
 
 .offers-page-views button {
-  background: #fff;
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   border: 0;
   padding: 0.45rem 1rem;
   font-family: var(--font-display);
@@ -39,12 +39,12 @@
 }
 
 .offers-page-views button + button {
-  border-left: 2px dashed var(--ink);
+  border-left: 2px dashed var(--text);
 }
 
 .offers-page-views button.is-active {
-  background: var(--ink);
-  color: #fff;
+  background: var(--text);
+  color: var(--surface);
 }
 
 /* The quilt board: offers sewn together on a dark backing with thin seams. */
@@ -64,4 +64,39 @@
   padding: 2.5rem 1rem;
   border: 2px dashed var(--thread);
   border-radius: 8px;
+}
+
+.offers-page-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.offers-page-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.offers-page-legend-square {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px dashed var(--text-muted);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.offers-page-legend-square + .offers-page-legend-square,
+.offers-page-legend-square:not(:first-child) {
+  margin-left: 0.6rem;
+}
+
+.offers-page-legend-square.is-taken {
+  border-style: solid;
+  background: var(--text-muted);
 }

@@ -24,11 +24,11 @@
 .layout-footer {
   border-top: 2px dashed var(--thread);
   padding: 1.5rem 0 2rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .layout-credit {
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
-  color: #5b6680;
+  color: var(--text-soft);
 }

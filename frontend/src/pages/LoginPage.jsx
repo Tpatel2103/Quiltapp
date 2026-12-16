@@ -10,6 +10,7 @@ function LoginPage() {
   const location = useLocation();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -18,8 +19,8 @@ function LoginPage() {
     setError("");
     setSubmitting(true);
     try {
-      await login(username, password);
-      navigate(location.state?.from || "/requests", { replace: true });
+      await login(username, password, remember);
+      navigate(location.state?.from || "/", { replace: true });
     } catch (err) {
       setError(err.message);
       setSubmitting(false);
@@ -64,11 +65,19 @@ function LoginPage() {
             required
           />
         </div>
-        <button
-          type="submit"
-          className="btn btn-primary w-100"
-          disabled={submitting}
-        >
+        <div className="form-check mb-3">
+          <input
+            id="login-remember"
+            type="checkbox"
+            className="form-check-input"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+          />
+          <label htmlFor="login-remember" className="form-check-label">
+            Remember me on this device
+          </label>
+        </div>
+        <button type="submit" className="btn btn-primary w-100" disabled={submitting}>
           {submitting ? "Logging in…" : "Log in"}
         </button>
         <p className="login-page-switch">

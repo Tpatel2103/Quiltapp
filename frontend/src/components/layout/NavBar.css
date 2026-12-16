@@ -42,18 +42,10 @@
   border-radius: 2px;
 }
 
-.navbar-quilt-mark span:nth-child(1) {
-  background: var(--marigold);
-}
-.navbar-quilt-mark span:nth-child(2) {
-  background: var(--rose);
-}
-.navbar-quilt-mark span:nth-child(3) {
-  background: var(--moss);
-}
-.navbar-quilt-mark span:nth-child(4) {
-  background: #fff;
-}
+.navbar-quilt-mark span:nth-child(1) { background: var(--marigold); }
+.navbar-quilt-mark span:nth-child(2) { background: var(--rose); }
+.navbar-quilt-mark span:nth-child(3) { background: var(--moss); }
+.navbar-quilt-mark span:nth-child(4) { background: var(--surface); }
 
 .navbar-quilt-toggle {
   display: none;
@@ -121,4 +113,14 @@
   .navbar-quilt-links.is-open {
     display: flex;
   }
+}
+
+.navbar-quilt-profile::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  background: var(--marigold);
 }

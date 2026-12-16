@@ -2,13 +2,17 @@
 
 Community support and help exchange for students living away from family.
 
-**Authors:** Heta Vimaleshkumar Patel and Trupal Jageshkumar Patel
+**Authors:** Trupal Patel and Heta Patel
 
-**Class:** [CS 5610 Web Development, Northeastern University](REPLACE_WITH_CLASS_LINK)
+**Class:** [CS 5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_online_fall_2026/)
 
-**Live app:** REPLACE_WITH_DEPLOYED_URL
+**Live app:** https://quiltapp.onrender.com
 
-**Demo video:** REPLACE_WITH_VIDEO_LINK
+**Demo video:** https://youtu.be/PMfS5-C8Qus
+
+**Presentation video:** https://youtu.be/B0uSDcJKuvI
+
+**Slides:** https://docs.google.com/presentation/d/13tQG-h5nn3-b5C339QzsjwyMYvQN2s5Z/edit?usp=sharing
 
 **Design document:** [design-document.pdf](design-document.pdf) (Markdown version: [docs/design-document.md](docs/design-document.md))
 
@@ -134,9 +138,8 @@ npm run format    # Prettier for all files
 
 1. Push the repository to GitHub (`.env` is git-ignored).
 2. Create a Render **Web Service** from the repository.
-3. Build command: `npm install && npm run build`. Start command: `npm start`.
-4. Add environment variables `MONGO_URI`, `DB_NAME`, `SESSION_SECRET`, and
-   `NODE_ENV=production`.
+3. Build command: `npm install && npm install --prefix frontend --include=dev && npm run build --prefix frontend`. Start command: `npm start`.
+4. Add environment variables `MONGO_URI`, `DB_NAME`, `SESSION_SECRET`, `NODE_ENV=production`, and `NODE_VERSION=22`.
 5. In MongoDB Atlas, allow connections from Render's IP addresses.
 
 ## Project structure
@@ -147,6 +150,8 @@ auth/                  Password hashing and Passport strategy
 db/                    MongoDB connection and one module per collection
 routes/                auth, requests (Heta), offers (Trupal)
 seed/                  Synthetic data generators
+middleware/            requireAuth (protects logged-in routes)
+utils/                 Shared constants and query helpers
 design-document.pdf    Design document (PDF)
 docs/                  Design document (Markdown), mockups, screenshots, thumbnail
 frontend/src/
@@ -166,6 +171,68 @@ generate a first version of the code, to draft the design document, and to
 create the wireframe mockups and the thumbnail. We reviewed, ran, and tested
 the app ourselves, fixed the bugs we found, merged our work through pull
 requests, and each of us can explain our own part of the code.
+
+---
+
+# Final project update
+
+The sections above describe Project 3, which is also saved under the Git tag `project3-final`. This section describes what changed for the final project.
+
+**Final project video:** https://youtu.be/HT8O69RBoNI
+
+## Changes from the usability studies
+
+- **Contact details right away.** After "I can help" or "Claim a spot," a confirmation shows the other person's contact note, with a link to the right page.
+- **Clearer requests vs. offers.** The buttons are now labeled "Ask for help" (formerly Post a request) and "Offer help" (formerly Post an offer), and each page explains what it is for.
+- **Urgency explained.** The request form explains what Low, Medium and High urgency mean.
+- **Spots and patches explained.** A legend shows taken and open spots, and each helper patch shows how it is earned.
+- **Pages update on their own.** My requests, My offers and My claimed spots refresh automatically every 30 seconds.
+- **Easier to find things.** After completing an item, a message shows where it moved, and My requests and My offers have a search box.
+- **Remember me.** Users can choose to stay logged in for 30 days.
+
+## New features
+
+- **My Quilt dashboard.** After logging in, the home page shows what needs your attention, upcoming trips, and your activity.
+- **Detail pages with shareable links.** Every request and offer has its own page with full details and a "Copy link" button.
+- **Notification badges.** The navigation bar shows counts of new helpers, claims, feedback and completed trips.
+- **Ratings next to names.** Each requester and offerer shows their average rating.
+- **Profile page.** Users can see their stats and rating and change their display name.
+- **Dark mode.** A toggle in the navigation bar that remembers the user's choice.
+
+## Design and accessibility
+
+- **Typography:** Bricolage Grotesque for headings and Atkinson Hyperlegible for body text.
+- **Colors:** a "fabric patch" palette with one color per category, on a denim and linen base. Solid denim buttons confirm, grey outlined buttons cancel, and red buttons delete. Darker tones are used behind white text so all text meets WCAG AA contrast, in light and dark mode.
+- **Accessibility:** every page scores 100 for accessibility in Lighthouse, and the whole app can be used with the keyboard alone. ESLint now includes Prettier integration.
+
+## Screenshots of the final version
+
+| Contact note right after "I can help"                                   | Dark mode                                     |
+| ----------------------------------------------------------------------- | --------------------------------------------- |
+| ![Contact note after offering help](docs/images/final-contact-note.png) | ![Dark mode](docs/images/final-dark-mode.png) |
+
+| Profile page                                   | Offer detail page                                       |
+| ---------------------------------------------- | ------------------------------------------------------- |
+| ![Profile page](docs/images/final-profile.png) | ![Offer detail page](docs/images/final-detail-page.png) |
+
+## New files in the project structure
+
+```
+db/                    reputationDB, profileDB, activityDB
+routes/                profile, activity
+frontend/src/
+  components/layout    NavBadge, ThemeToggle
+  components/shared    Reputation, ActionNotice, CopyLinkButton
+  components/dashboard Dashboard
+  components/requests  RequestDetailPage
+  components/offers    OfferDetailPage, OfferWeekView, WeekOfferChip, HelperPatches
+  pages/               ProfilePage
+  hooks/, utils/       useAutoRefresh, lastSeen, theme
+```
+
+## Use of AI in the final project
+
+We also used Claude to help implement the final-version changes. As before, we reviewed, ran and tested every change ourselves.
 
 ## License
 

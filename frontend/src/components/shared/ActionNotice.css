@@ -24,3 +24,12 @@
   display: flex;
   gap: 0.5rem;
 }
+
+/* Readable "Dismiss" button on the tinted background (light and dark mode) */
+.action-notice .btn-outline-secondary {
+  --bs-btn-color: var(--text-muted);
+  --bs-btn-border-color: var(--text-muted);
+  --bs-btn-hover-color: var(--surface);
+  --bs-btn-hover-bg: var(--text-muted);
+  --bs-btn-hover-border-color: var(--text-muted);
+}

@@ -7,6 +7,12 @@ import { escapeRegex } from "../utils/query.js";
 const offers = () => getDB().collection("helpOffers");
 const toObjectId = (id) => (ObjectId.isValid(id) ? new ObjectId(id) : null);
 
+function startOfToday() {
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+  return today;
+}
+
 // Browsers see who offered and how many spots are taken, but not the
 // contact note, the names of other claimers, or individual feedback.
 const PUBLIC_PROJECTION = {
@@ -22,7 +28,7 @@ const SORTS = {
 };
 
 export async function listActiveOffers({ search, category, area, sort, page }) {
-  const filter = { status: "active" };
+  const filter = { status: "active", date: { $gte: startOfToday() } };
   if (category) filter.category = category;
   if (area) filter.area = area;
   if (search) {
@@ -105,6 +111,7 @@ export async function claimSpot(id, user) {
     {
       _id: toObjectId(id),
       status: "active",
+      date: { $gte: startOfToday() },
       "offerer._id": { $ne: user._id },
       "claims.userId": { $ne: user._id },
       $expr: { $lt: [{ $size: "$claims" }, "$spots"] },

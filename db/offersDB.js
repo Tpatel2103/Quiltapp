@@ -28,7 +28,8 @@ const SORTS = {
 };
 
 export async function listActiveOffers({ search, category, area, sort, page }) {
-  const filter = { status: "active", date: { $gte: startOfToday() } };  if (category) filter.category = category;
+  const filter = { status: "active", date: { $gte: startOfToday() } };
+  if (category) filter.category = category;
   if (area) filter.area = area;
   if (search) {
     const pattern = new RegExp(escapeRegex(search), "i");

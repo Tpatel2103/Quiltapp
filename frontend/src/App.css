@@ -173,6 +173,26 @@ h4 {
   --bs-btn-active-border-color: #c4d4f4;
 }
 
+:root[data-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .btn-outline-danger {
+  --bs-btn-color: var(--rose-text);
+}
+
+:root[data-theme="dark"] :is(.btn-outline-secondary, .btn-outline-danger) {
+  --bs-btn-border-color: var(--bs-btn-color);
+  --bs-btn-hover-color: var(--page);
+  --bs-btn-hover-bg: var(--bs-btn-color);
+  --bs-btn-hover-border-color: var(--bs-btn-color);
+  --bs-btn-active-color: var(--page);
+  --bs-btn-active-bg: var(--bs-btn-color);
+  --bs-btn-active-border-color: var(--bs-btn-color);
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-border-color: var(--bs-btn-color);
+}
+
 :root[data-theme="dark"] .btn-primary {
   --bs-btn-bg: #3e5aa0;
   --bs-btn-border-color: #3e5aa0;

@@ -10,11 +10,36 @@ export async function getReputation(userIds) {
     db
       .collection("helpRequests")
       .aggregate([
-        { $match: { "helper._id": { $in: unique }, rating: { $ne: null } } },
+        {
+          $match: {
+            $or: [
+              { "helper._id": { $in: unique }, rating: { $ne: null } },
+              { "pastRatings.helperId": { $in: unique } },
+            ],
+          },
+        },
+        {
+          $project: {
+            ratings: {
+              $concatArrays: [
+                { $ifNull: ["$pastRatings", []] },
+                {
+                  $cond: [
+                    "$rating",
+                    [{ helperId: "$helper._id", stars: "$rating.stars" }],
+                    [],
+                  ],
+                },
+              ],
+            },
+          },
+        },
+        { $unwind: "$ratings" },
+        { $match: { "ratings.helperId": { $in: unique } } },
         {
           $group: {
-            _id: "$helper._id",
-            total: { $sum: "$rating.stars" },
+            _id: "$ratings.helperId",
+            total: { $sum: "$ratings.stars" },
             count: { $sum: 1 },
           },
         },

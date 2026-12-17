@@ -118,7 +118,7 @@ function MyRequestsPage() {
   async function handleRate(request, rating) {
     await apiFetch(`/api/requests/${request._id}/rating`, {
       method: "POST",
-      body: rating,
+      body: { ...rating, helperId: request.helper._id },
     });
     reload();
   }

@@ -7,8 +7,13 @@ import { escapeRegex } from "../utils/query.js";
 const requests = () => getDB().collection("helpRequests");
 const toObjectId = (id) => (ObjectId.isValid(id) ? new ObjectId(id) : null);
 
-// Contact notes are only shared with the requester and the helper.
-const PUBLIC_PROJECTION = { contactNote: 0 };
+// Prior helpers' ratings are for reputation only, never part of a new assignment.
+const REQUEST_PROJECTION = { pastRatings: 0 };
+const PUBLIC_PROJECTION = { ...REQUEST_PROJECTION, contactNote: 0, rating: 0 };
+const AFTER_UPDATE = {
+  returnDocument: "after",
+  projection: REQUEST_PROJECTION,
+};
 
 const SORTS = {
   urgency: { urgencyRank: -1, neededBy: 1 },
@@ -46,6 +51,7 @@ export async function listOpenRequests({ search, category, area, sort, page }) {
 export async function listRequestsByRequester(userId, statuses) {
   return requests()
     .find({ "requester._id": userId, status: { $in: statuses } })
+    .project(REQUEST_PROJECTION)
     .sort({ updatedAt: -1 })
     .limit(200)
     .toArray();
@@ -54,6 +60,7 @@ export async function listRequestsByRequester(userId, statuses) {
 export async function listRequestsByHelper(userId) {
   return requests()
     .find({ "helper._id": userId })
+    .project(REQUEST_PROJECTION)
     .sort({ updatedAt: -1 })
     .limit(200)
     .toArray();
@@ -61,7 +68,9 @@ export async function listRequestsByHelper(userId) {
 
 export async function getRequestById(id) {
   const _id = toObjectId(id);
-  return _id ? requests().findOne({ _id }) : null;
+  return _id
+    ? requests().findOne({ _id }, { projection: REQUEST_PROJECTION })
+    : null;
 }
 
 export async function createRequest(data, user) {
@@ -83,7 +92,7 @@ export async function updateRequest(id, data) {
   return requests().findOneAndUpdate(
     { _id: toObjectId(id) },
     { $set: { ...data, updatedAt: new Date() } },
-    { returnDocument: "after" },
+    AFTER_UPDATE,
   );
 }
 
@@ -105,35 +114,50 @@ export async function assignHelper(id, user) {
     {
       $set: {
         helper: { _id: user._id, displayName: user.displayName },
+        // Older open requests may still carry a previous helper's rating.
+        rating: null,
         status: "in progress",
         helpedAt: new Date(),
         updatedAt: new Date(),
       },
     },
-    { returnDocument: "after" },
+    AFTER_UPDATE,
   );
 }
 
-export async function updateStatus(id, status) {
-  const update = { status, updatedAt: new Date() };
-  // Reopening a request releases the current helper.
-  if (status === "open") update.helper = null;
+export async function updateStatus(request, status) {
+  const { _id, helper, rating } = request;
+  const update = { $set: { status, updatedAt: new Date() } };
+  if (status === "open") {
+    if (helper && rating) {
+      update.$push = { pastRatings: { ...rating, helperId: helper._id } };
+    }
+    update.$set.helper = null;
+    update.$set.rating = null;
+    update.$unset = { helpedAt: "" };
+  }
+  // Only archive the assignment we read. A concurrent rating or reopen must win.
   return requests().findOneAndUpdate(
-    { _id: toObjectId(id) },
-    { $set: update },
-    { returnDocument: "after" },
+    {
+      _id,
+      status: request.status,
+      "helper._id": helper?._id ?? null,
+      rating: rating ?? null,
+    },
+    update,
+    AFTER_UPDATE,
   );
 }
 
-export async function addRating(id, rating) {
+export async function addRating(id, helperId, rating) {
   return requests().findOneAndUpdate(
     {
       _id: toObjectId(id),
       status: "completed",
-      helper: { $ne: null },
+      "helper._id": helperId,
       rating: null,
     },
     { $set: { rating, updatedAt: new Date() } },
-    { returnDocument: "after" },
+    AFTER_UPDATE,
   );
 }

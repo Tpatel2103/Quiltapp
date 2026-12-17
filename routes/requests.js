@@ -201,7 +201,13 @@ router.patch("/:id/status", requireAuth, async (req, res, next) => {
         error: "A request needs a helper before it can move past open.",
       });
     }
-    res.json(await updateStatus(req.params.id, status));
+    const updated = await updateStatus(request, status);
+    if (!updated) {
+      return res
+        .status(409)
+        .json({ error: "This request changed. Refresh and try again." });
+    }
+    res.json(updated);
   } catch (err) {
     next(err);
   }
@@ -215,7 +221,16 @@ router.post("/:id/rating", requireAuth, async (req, res, next) => {
     if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
       return res.status(400).json({ error: "Choose 1 to 5 stars." });
     }
-    const updated = await addRating(req.params.id, {
+    if (
+      !request.helper ||
+      (req.body.helperId !== undefined &&
+        !request.helper._id.equals(req.body.helperId))
+    ) {
+      return res
+        .status(409)
+        .json({ error: "The helper has changed. Refresh before rating." });
+    }
+    const updated = await addRating(req.params.id, request.helper._id, {
       stars,
       note: cleanText(req.body.note, 300),
       createdAt: new Date(),

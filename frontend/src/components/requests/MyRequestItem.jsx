@@ -59,6 +59,7 @@ function MyRequestItem({ request, onStatusChange, onDelete, onRate }) {
 
       {needsRating && (
         <RatingForm
+          key={request.helper._id}
           helperName={request.helper.displayName}
           onSubmit={(rating) => onRate(request, rating)}
         />
@@ -93,7 +94,10 @@ MyRequestItem.propTypes = {
     area: PropTypes.string.isRequired,
     neededBy: PropTypes.string.isRequired,
     status: PropTypes.oneOf(["open", "in progress", "completed"]).isRequired,
-    helper: PropTypes.shape({ displayName: PropTypes.string.isRequired }),
+    helper: PropTypes.shape({
+      _id: PropTypes.string.isRequired,
+      displayName: PropTypes.string.isRequired,
+    }),
     rating: PropTypes.shape({
       stars: PropTypes.number.isRequired,
       note: PropTypes.string,
